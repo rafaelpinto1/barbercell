@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BarberCell — Conexão & Régua</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="home-page">
+
+  <!-- Splash Screen (primeiro acesso) -->
+  <div class="splash-screen" id="splash-screen">
+    <div class="splash-logo-wrap">
+      <img src="logo.jpg" alt="BarberCell" class="splash-logo" />
+    </div>
+    <p class="splash-slogan">BarberCell</p>
+    <p class="splash-sub">Conexão &amp; Régua</p>
+    <div class="splash-bar-wrap">
+      <div class="splash-bar" id="splash-bar"></div>
+    </div>
+  </div>
+
+  <div class="home-container">
+
+    <!-- Logo -->
+    <div class="hero">
+      <div class="hero-logo">
+        <img src="logo.jpg" alt="BarberCell" class="logo-img" />
+      </div>
+      <p class="hero-slogan">Conexão & Régua</p>
+      <div class="hero-divider"></div>
+      <p class="hero-tagline">Agende pelo celular, chegue com estilo</p>
+    </div>
+
+    <!-- TELA 1: Digite seu telefone -->
+    <div class="entry-card" id="card-phone">
+      <p class="entry-desc">Digite seu número de celular para continuar</p>
+      <div class="form-group">
+        <input type="tel" id="phone-input" placeholder="(21) 99999-9999"
+               maxlength="15" autocomplete="tel" />
+        <span class="field-error" id="err-phone"></span>
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-phone">Continuar →</button>
+    </div>
+
+    <!-- TELA 1b: Confirmar número -->
+    <div class="entry-card hidden" id="card-confirm-phone">
+      <div class="welcome-icon">📱</div>
+      <h3 class="welcome-title" style="font-size:1.1rem">Este é o seu número?</h3>
+      <p class="confirm-phone-display" id="confirm-phone-display"></p>
+      <div class="entry-actions">
+        <button class="btn btn-outline" id="btn-edit-phone">✎ Editar</button>
+        <button class="btn btn-primary" id="btn-confirm-phone">Sim, continuar →</button>
+      </div>
+    </div>
+
+    <!-- TELA 2: Senha admin -->
+    <div class="entry-card hidden" id="card-password">
+      <div class="admin-badge">🔐 Área Administrativa</div>
+      <p class="entry-desc">Digite a senha para acessar o painel</p>
+      <div class="form-group">
+        <input type="password" id="password-input" placeholder="Senha"
+               autocomplete="current-password" />
+        <span class="field-error" id="err-password"></span>
+      </div>
+      <div class="entry-actions">
+        <button class="btn btn-outline" id="btn-back-phone">← Voltar</button>
+        <button class="btn btn-primary" id="btn-login">Entrar</button>
+      </div>
+    </div>
+
+    <!-- TELA 3: Bem-vindo de volta -->
+    <div class="entry-card hidden" id="card-welcome">
+      <div class="welcome-icon">👋</div>
+      <h3 class="welcome-title">Bem-vindo de volta,<br><span id="welcome-name"></span>!</h3>
+
+      <!-- Próximo agendamento (preenchido via JS se houver) -->
+      <div class="next-booking-wrap hidden" id="next-booking-wrap">
+        <div class="next-booking-card" id="next-booking-card"></div>
+      </div>
+
+      <p class="entry-desc" style="margin-top:8px">O que você precisa?</p>
+      <div class="choice-grid">
+        <button class="choice-btn barber" id="btn-agendar-returning">
+          <div class="choice-icon-wrap">✂️</div>
+          <strong class="choice-name">Barbearia</strong>
+          <span class="choice-desc">Cortes, barba e mais</span>
+        </button>
+        <button class="choice-btn tech" id="btn-choice-at-welcome">
+          <div class="choice-icon-wrap">📱</div>
+          <strong class="choice-name">Assistência Técnica</strong>
+          <span class="choice-desc">Celulares e eletrônicos</span>
+        </button>
+      </div>
+      <button class="btn btn-secondary btn-full" id="btn-consultar-returning" style="margin-top:10px">🔍 Ver meus agendamentos</button>
+      <button class="btn btn-outline btn-full" id="btn-back-welcome" style="margin-top:8px">← Não sou eu</button>
+    </div>
+
+    <!-- TELA 4: Novo cliente — cadastro -->
+    <div class="entry-card hidden" id="card-register">
+      <div class="welcome-icon">👋</div>
+      <h3 class="welcome-title">Você é novo por aqui!</h3>
+      <p class="entry-desc" style="margin-top:8px">Cadastro rápido — só o seu nome!</p>
+      <div class="name-row">
+        <div class="form-group">
+          <label for="register-nome">Nome</label>
+          <input type="text" id="register-nome" placeholder="Ex: Rafael" autocomplete="given-name" />
+          <span class="field-error" id="err-register-nome"></span>
+        </div>
+        <div class="form-group">
+          <label for="register-sobrenome">Sobrenome</label>
+          <input type="text" id="register-sobrenome" placeholder="Ex: Silva" autocomplete="family-name" />
+          <span class="field-error" id="err-register-sobre"></span>
+        </div>
+      </div>
+      <div class="entry-actions">
+        <button class="btn btn-outline" id="btn-back-register">← Voltar</button>
+        <button class="btn btn-primary" id="btn-register">Cadastrar →</button>
+      </div>
+    </div>
+
+    <!-- TELA 5: Escolher serviço (novo cliente) -->
+    <div class="entry-card hidden" id="card-choose-service">
+      <div class="welcome-icon">🏪</div>
+      <h3 class="welcome-title">O que você procura?</h3>
+      <p class="entry-desc">Escolha o serviço</p>
+      <div class="choice-grid">
+        <button class="choice-btn barber" id="btn-choice-barbearia">
+          <div class="choice-icon-wrap">✂️</div>
+          <strong class="choice-name">Barbearia</strong>
+          <span class="choice-desc">Cortes, barba e mais</span>
+        </button>
+        <button class="choice-btn tech" id="btn-choice-assistencia">
+          <div class="choice-icon-wrap">📱</div>
+          <strong class="choice-name">Assistência Técnica</strong>
+          <span class="choice-desc">Celulares e eletrônicos</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- TELA 6: Quem é você? (admin) -->
+    <div class="entry-card hidden" id="card-choose-admin">
+      <div class="welcome-icon">👤</div>
+      <h3 class="welcome-title">Quem é você?</h3>
+      <p class="entry-desc">Selecione seu painel</p>
+      <div class="choice-grid">
+        <button class="choice-btn ana" id="btn-admin-ana">
+          <div class="choice-icon-wrap">📱</div>
+          <strong class="choice-name">Ana</strong>
+          <span class="choice-desc">Assistência Técnica</span>
+        </button>
+        <button class="choice-btn dammy" id="btn-admin-dammy">
+          <div class="choice-icon-wrap">✂️</div>
+          <strong class="choice-name">Dammy</strong>
+          <span class="choice-desc">Barbearia</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Botões WhatsApp -->
+    <div class="wpp-home-wrap">
+      <a class="btn-wpp-home"
+         href="https://wa.me/5521966675640?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20BarberCell%20e%20gostaria%20de%20agendar%20um%20corte%20%E2%9C%82%EF%B8%8F"
+         target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.526 5.847L.057 23.882l6.195-1.438A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.898 0-3.667-.524-5.178-1.432l-.371-.221-3.841.892.921-3.736-.242-.385A9.955 9.955 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+        </svg>
+        Barbearia · (21) 96667-5640
+      </a>
+      <a class="btn-wpp-home btn-wpp-at"
+         href="https://wa.me/5521974898546?text=Ol%C3%A1%20Ana!%20Vim%20pelo%20site%20da%20BarberCell%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20assist%C3%AAncia%20t%C3%A9cnica%20%F0%9F%93%B1"
+         target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.526 5.847L.057 23.882l6.195-1.438A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.898 0-3.667-.524-5.178-1.432l-.371-.221-3.841.892.921-3.736-.242-.385A9.955 9.955 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+        </svg>
+        Assistência Tec · (21) 97489-8546
+      </a>
+    </div>
+
+    <!-- Info da barbearia -->
+    <div class="home-info">
+      <div class="info-item">
+        <span class="info-icon">📍</span>
+        <span>R. Gilmar Nunes da Silva, 03 — Jd. Vila Nova, Duque de Caxias/RJ</span>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">🕐</span>
+        <span>Ter–Sáb · 15h–22h &nbsp;|&nbsp; Dom · 10h–15h</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="loading-overlay hidden" id="loading-overlay">
+    <div class="spinner"></div>
+    <p id="loading-msg">Verificando...</p>
+  </div>
+
+  <script src="api.js"></script>
+  <script>
+    // --- Splash screen (só na primeira visita da sessão) ---
+    (function initSplash() {
+      const bar     = document.getElementById('splash-bar');
+      const splash  = document.getElementById('splash-screen');
+      let   pct     = 0;
+      const iv = setInterval(() => {
+        pct += Math.random() * 14 + 4;
+        if (pct >= 100) { pct = 100; clearInterval(iv); }
+        bar.style.width = pct + '%';
+        if (pct >= 100) setTimeout(() => {
+          splash.classList.add('hide');
+          setTimeout(() => splash.remove(), 650);
+        }, 180);
+      }, 70);
+    })();
+
+    // --- Loading messages temáticas (barbearia) ---
+    const LOADING_BARBER = [
+      'Separando a gilete...', 'Ajustando o pezinho...', 'Trocando o pente...',
+      'Preparando a navalha...', 'Passando a régua...', 'Aquecendo a toalha...'
+    ];
+    const LOADING_AT = [
+      'Verificando o conector...', 'Testando a tela...', 'Checando a bateria...',
+      'Diagnóstico em andamento...', 'Limpando contatos...', 'Testando o software...'
+    ];
+    let _loadingTimer = null;
+    function showLoading(msg, mode) {
+      const msgs  = mode === 'at' ? LOADING_AT : LOADING_BARBER;
+      const msgEl = document.getElementById('loading-msg');
+      msgEl.textContent = msgs[0];
+      document.getElementById('loading-overlay').classList.remove('hidden');
+      let i = 0;
+      _loadingTimer = setInterval(() => {
+        i = (i + 1) % msgs.length;
+        msgEl.textContent = msgs[i];
+      }, 1800);
+    }
+    function hideLoading() {
+      clearInterval(_loadingTimer);
+      document.getElementById('loading-overlay').classList.add('hidden');
+    }
+
+    // --- Helper: aplica estado logado ---
+    function setLoggedIn(name) {
+      document.body.classList.add('is-logged-in');
+    }
+    function clearLoggedIn() {
+      document.body.classList.remove('is-logged-in');
+    }
+
+    // --- Auto-restaurar sessão se já logado ---
+    (function autoRestore() {
+      const phone = sessionStorage.getItem('clientPhone');
+      const name  = sessionStorage.getItem('clientName');
+      if (!phone || !name) return;
+      setLoggedIn(name);
+      document.getElementById('welcome-name').textContent = name;
+      showCard('card-welcome');
+      loadNextBooking(phone);
+    })();
+
+    // Formata telefone enquanto digita
+    document.getElementById('phone-input').addEventListener('input', function () {
+      let v = this.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 10)     v = v.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+      else if (v.length > 6) v = v.replace(/^(\d{2})(\d{4})(\d*)$/,   '($1) $2-$3');
+      else if (v.length > 2) v = v.replace(/^(\d{2})(\d*)$/,           '($1) $2');
+      this.value = v;
+    });
+
+    // Enter nos campos
+    document.getElementById('phone-input').addEventListener('keydown',    e => { if (e.key === 'Enter') document.getElementById('btn-phone').click(); });
+    document.getElementById('password-input').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btn-login').click(); });
+    document.getElementById('register-nome').addEventListener('keydown',     e => { if (e.key === 'Enter') document.getElementById('register-sobrenome').focus(); });
+    document.getElementById('register-sobrenome').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btn-register').click(); });
+
+    // --- TELA 1: Mostra confirmação do número ---
+    document.getElementById('btn-phone').addEventListener('click', () => {
+      const raw   = document.getElementById('phone-input').value.replace(/\D/g, '');
+      const errEl = document.getElementById('err-phone');
+      errEl.textContent = '';
+      if (raw.length < 10) { errEl.textContent = 'Digite um número válido.'; return; }
+      let fmt = raw;
+      if (raw.length === 11)      fmt = raw.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+      else if (raw.length === 10) fmt = raw.replace(/^(\d{2})(\d{4})(\d{4})$/, '($1) $2-$3');
+      document.getElementById('confirm-phone-display').textContent = fmt;
+      showCard('card-confirm-phone');
+    });
+
+    // --- TELA 1b: Confirmar → chama API ---
+    document.getElementById('btn-confirm-phone').addEventListener('click', async () => {
+      const raw = document.getElementById('phone-input').value.replace(/\D/g, '');
+      showLoading('Verificando...', 'barber');
+      try {
+        const res = await API.checkPhone(raw);
+        if (res.type === 'admin') {
+          sessionStorage.setItem('adminPhone', raw);
+          if (res.adminNome) sessionStorage.setItem('adminNome', res.adminNome);
+          showCard('card-password');
+        } else if (res.type === 'returning') {
+          sessionStorage.setItem('clientPhone', raw);
+          sessionStorage.setItem('clientName',  res.nome);
+          document.getElementById('welcome-name').textContent = res.nome;
+          setLoggedIn(res.nome);
+          showCard('card-welcome');
+          loadNextBooking(raw);
+        } else {
+          sessionStorage.setItem('clientPhone', raw);
+          setLoggedIn(null);
+          showCard('card-register');
+          document.getElementById('register-nome').focus();
+        }
+      } catch {
+        showCard('card-phone');
+        document.getElementById('err-phone').textContent = 'Erro ao verificar. Tente novamente.';
+      } finally {
+        hideLoading();
+      }
+    });
+
+    // --- Próximo agendamento nas próximas 24h ---
+    async function loadNextBooking(phone) {
+      try {
+        const data = await API.consultarAgendamento(phone);
+        if (!data || !data.length) return;
+        const now  = new Date();
+        const next = data
+          .filter(b => {
+            if (!b.dataAgendada || !b.horario) return false;
+            if (b.status === 'CANCELADO' || b.status === 'REJEITADO') return false;
+            const [h, m] = (b.horario || '00:00').split(':').map(Number);
+            const [y, mo, d] = b.dataAgendada.split('-').map(Number);
+            const dt = new Date(y, mo - 1, d, h, m);
+            const diff = (dt - now) / 36e5; // horas
+            return diff >= 0 && diff <= 24;
+          })
+          .sort((a, b) => a.dataAgendada.localeCompare(b.dataAgendada) || a.horario.localeCompare(b.horario))[0];
+
+        if (!next) return;
+        const [y, mo, d] = next.dataAgendada.split('-');
+        const statusColors = {
+          'AGUARDANDO CONFIRMAÇÃO': '#FF9F0A',
+          'CONFIRMADO': '#30D158',
+          'CONCLUÍDO':  '#5E5CE6',
+        };
+        const color = statusColors[next.status] || '#7A9FBE';
+        document.getElementById('next-booking-card').innerHTML = `
+          <div class="nb-header">
+            <span class="nb-tag">📅 Próximas 24h</span>
+            <span class="nb-status" style="color:${color}">${next.status}</span>
+          </div>
+          <div class="nb-info">
+            <span class="nb-service">${next.servico}</span>
+            <span class="nb-datetime">${d}/${mo}/${y} às ${next.horario}</span>
+          </div>
+        `;
+        document.getElementById('next-booking-wrap').classList.remove('hidden');
+      } catch {}
+    }
+
+    // --- TELA 1b: Editar número ---
+    document.getElementById('btn-edit-phone').addEventListener('click', () => {
+      showCard('card-phone');
+      document.getElementById('phone-input').focus();
+    });
+
+    // --- TELA 2: Login admin ---
+    document.getElementById('btn-login').addEventListener('click', async () => {
+      const pwd   = document.getElementById('password-input').value;
+      const errEl = document.getElementById('err-password');
+      errEl.textContent = '';
+      if (!pwd) { errEl.textContent = 'Digite a senha.'; return; }
+
+      showLoading('Verificando...', 'barber');
+      try {
+        const phone = sessionStorage.getItem('adminPhone') || '';
+        const res   = await API.adminLogin(phone, pwd);
+        if (res.success) {
+          sessionStorage.setItem('adminAuth', 'true');
+          sessionStorage.setItem('adminPwd', pwd);
+          setLoggedIn(null);
+          const adminNome = (res.adminNome || sessionStorage.getItem('adminNome') || '').toLowerCase();
+          if (adminNome.includes('ana')) {
+            sessionStorage.setItem('adminType', 'ana');
+            window.location.href = 'assistencia-admin.html';
+          } else if (adminNome.includes('dammy') || adminNome.includes('damy')) {
+            sessionStorage.setItem('adminType', 'dammy');
+            window.location.href = 'admin.html';
+          } else {
+            showCard('card-choose-admin');
+          }
+        } else {
+          errEl.textContent = 'Senha incorreta.';
+          document.getElementById('password-input').value = '';
+        }
+      } catch {
+        errEl.textContent = 'Erro. Tente novamente.';
+      } finally {
+        hideLoading();
+      }
+    });
+
+    // --- TELA 3: Cliente retornando ---
+    document.getElementById('btn-agendar-returning').addEventListener('click', () => {
+      window.location.href = 'agendamento.html';
+    });
+    document.getElementById('btn-choice-at-welcome').addEventListener('click', () => {
+      window.location.href = 'assistencia.html';
+    });
+    document.getElementById('btn-consultar-returning').addEventListener('click', () => {
+      const phone = sessionStorage.getItem('clientPhone') || '';
+      window.location.href = `consulta.html?phone=${phone}`;
+    });
+
+    // --- TELA 4: Cadastro novo cliente ---
+    document.getElementById('btn-register').addEventListener('click', async () => {
+      const nome      = document.getElementById('register-nome').value.trim();
+      const sobrenome = document.getElementById('register-sobrenome').value.trim();
+      const errNome   = document.getElementById('err-register-nome');
+      const errSobre  = document.getElementById('err-register-sobre');
+      errNome.textContent = ''; errSobre.textContent = '';
+
+      if (nome.length < 2)      { errNome.textContent  = 'Digite seu nome.';      return; }
+      if (sobrenome.length < 2) { errSobre.textContent = 'Digite seu sobrenome.'; return; }
+
+      const nomeCompleto = `${nome} ${sobrenome}`;
+      showLoading('Salvando cadastro...');
+      try {
+        const phone = sessionStorage.getItem('clientPhone') || '';
+        await API.registerClient(phone, nomeCompleto);
+        sessionStorage.setItem('clientName', nomeCompleto);
+        showCard('card-choose-service');
+      } catch {
+        errNome.textContent = 'Erro ao cadastrar. Tente novamente.';
+      } finally {
+        hideLoading();
+      }
+    });
+
+    // --- Voltar ---
+    document.getElementById('btn-back-phone').addEventListener('click', () => { clearLoggedIn(); showCard('card-phone'); });
+    document.getElementById('btn-back-welcome').addEventListener('click', () => {
+      sessionStorage.removeItem('clientPhone');
+      sessionStorage.removeItem('clientName');
+      clearLoggedIn();
+      showCard('card-phone');
+    });
+    document.getElementById('btn-back-register').addEventListener('click', () => { clearLoggedIn(); showCard('card-phone'); });
+
+    // --- Escolha de serviço (cliente) ---
+    document.getElementById('btn-choice-barbearia').addEventListener('click', () => {
+      window.location.href = 'agendamento.html';
+    });
+    document.getElementById('btn-choice-assistencia').addEventListener('click', () => {
+      window.location.href = 'assistencia.html';
+    });
+
+    // --- Escolha de admin ---
+    document.getElementById('btn-admin-ana').addEventListener('click', () => {
+      sessionStorage.setItem('adminType', 'ana');
+      window.location.href = 'assistencia-admin.html';
+    });
+    document.getElementById('btn-admin-dammy').addEventListener('click', () => {
+      sessionStorage.setItem('adminType', 'dammy');
+      window.location.href = 'admin.html';
+    });
+
+    // --- Helpers ---
+    function showCard(id) {
+      ['card-phone','card-confirm-phone','card-password','card-welcome','card-register',
+       'card-choose-service','card-choose-admin']
+        .forEach(c => document.getElementById(c).classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+  </script>
+</body>
+</html>
